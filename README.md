@@ -42,3 +42,59 @@ AI-Powered MCQ and Study_Assistant/
 ├── config.properties          # Local only (gitignored)
 ├── .gitignore
 └── pom.xml
+```
+## Prerequisites
+- JDK 17 or 21
+- Maven (or IntelliJ IDEA's bundled Maven support)
+- MySQL Server 8.x running locally (and MySQL Workbench optional)
+- A Gemini API key from Google AI Studio
+
+## Setup
+1. Database Setup
+Run the following SQL in MySQL Workbench or the mysql CLI:
+
+```
+CREATE DATABASE IF NOT EXISTS study_assistant;
+USE study_assistant;
+
+CREATE TABLE IF NOT EXISTS quiz_sessions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    topic VARCHAR(150) NOT NULL,
+    summary TEXT NOT NULL,
+    score INT NOT NULL,
+    total_questions INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+2. Configuration
+Copy config.properties.example to config.properties in the project root (do not commit config.properties):
+
+```
+gemini.api.key=YOUR_GEMINI_API_KEY
+gemini.model=gemini-3.5-flash-lite
+db.url=jdbc:mysql://localhost:3306/study_assistant
+db.user=root
+db.password=YOUR_MYSQL_PASSWORD
+```
+Alternatively, provide GEMINI_API_KEY via environment variables or your IDE run configuration.
+
+3. Build & Run
+Using Maven:
+```
+mvn clean compile
+mvn exec:java -Dexec.mainClass="com.studyassistant.Main"
+```
+Or run com.studyassistant.Main directly from IntelliJ IDEA with the working directory set to the project root.
+
+## Usage
+1. Choose 1 to paste study notes or 2 to pass a path to a .txt file (for example, Notes.txt).
+2. Enter a topic name and choose how many MCQs to generate (1–10).
+3. Answer each question (A, B, C, or D) to view explanations and your final score.
+4. Confirm the session is saved to study_assistant.quiz_sessions.
+
+## Verification Queries
+```
+SELECT id, topic, score, total_questions, created_at
+FROM study_assistant.quiz_sessions
+ORDER BY created_at DESC;
+```
