@@ -1,9 +1,4 @@
-package com.studyassistant.service;
-
-import com.studyassistant.model.Question;
-import com.studyassistant.model.Quiz;
-import com.studyassistant.model.StudyResult;
-import com.studyassistant.util.JsonParserUtil;
+package com.studyassistant;
 
 import java.io.IOException;
 import java.util.List;

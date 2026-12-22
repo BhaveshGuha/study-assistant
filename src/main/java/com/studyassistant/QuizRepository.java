@@ -1,6 +1,4 @@
-package com.studyassistant.db;
-
-import com.studyassistant.model.Quiz;
+package com.studyassistant;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

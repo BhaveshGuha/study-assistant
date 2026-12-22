@@ -1,4 +1,4 @@
-package com.studyassistant.util;
+package com.studyassistant;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,7 +8,7 @@ import java.util.Properties;
 
 public final class ConfigLoader {
     private static final String CONFIG_FILE = "config.properties";
-    private static final String DEFAULT_MODEL = "gemini-2.5-flash";
+    private static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
     private final Properties props = new Properties();
 

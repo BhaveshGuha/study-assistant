@@ -1,4 +1,4 @@
-package com.studyassistant.model;
+package com.studyassistant;
 
 import java.util.List;
 

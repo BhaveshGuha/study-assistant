@@ -1,15 +1,11 @@
 package com.studyassistant;
 
-import com.studyassistant.model.Quiz;
-import com.studyassistant.service.GeminiService;
-import com.studyassistant.service.QuizEngine;
-import com.studyassistant.util.ConfigLoader;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Scanner;
+import java.sql.SQLException;
 
 public class Main {
     public static void main(String[] args) {
@@ -54,10 +50,15 @@ public class Main {
                 int count = promptQuestionCount(scanner);
 
                 try {
+                    Quiz completedQuiz = quizEngine.runSession(topic, notes, count, scanner);
                     quizRepository.saveSession(completedQuiz);
                     System.out.println("Session saved to MySQL!");
-                } catch (java.sql.SQLException e) {
+                } catch (SQLException e) {
                     System.out.println("Could not save to DB: " + e.getMessage());
+                    e.printStackTrace();
+                } catch (Exception e) {
+                    System.out.println("Session failed: " + e.getClass().getSimpleName());
+                    e.printStackTrace();
                 }
             }
         }

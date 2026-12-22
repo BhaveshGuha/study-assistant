@@ -1,9 +1,7 @@
-package com.studyassistant.util;
+package com.studyassistant;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
-import com.studyassistant.model.Question;
-import com.studyassistant.model.StudyResult;
 
 import java.util.Set;
 

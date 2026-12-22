@@ -1,9 +1,8 @@
-package com.studyassistant.service;
+package com.studyassistant;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.studyassistant.util.ConfigLoader;
 
 import java.io.IOException;
 import java.net.URI;
